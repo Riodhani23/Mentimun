@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnosa penyakit | Diagnosa penyakit mentimun</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+<header class="atas">
+  <div class="wadah atas-isi">
+    <a class="merek" href="index.html">Diagnosa mentimun</a>
+    <nav aria-label="Menu utama">
+      <a href="index.html">Beranda</a>
+      <a href="diagnosa.html" aria-current="page">Diagnosa penyakit</a>
+      <a href="daftar-penyakit.html">Daftar penyakit</a>
+    </nav>
+  </div>
+</header>
+<main class="wadah">
+  <h1 class="judul-hal">Diagnosa penyakit</h1>
+  <form class="diag">
+    <div class="grid-diag">
+      <section aria-labelledby="judul-gejala">
+        <h2 id="judul-gejala">Pilih gejala yang terlihat</h2>
+        <div class="daftar-gejala">
+      <label class="gejala"><input type="checkbox" id="G001" name="G001"><span>Benih tidak tumbuh<small>G001</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G002" name="G002"><span>Bercak warna coklat pada daun<small>G002</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G003" name="G003"><span>Penampilan serbuk putih seperti tepung pada daun<small>G003</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G004" name="G004"><span>Bibit layu dan mati sebelum atau setelah tumbuh<small>G004</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G005" name="G005"><span>Batang berubah menjadi warna coklat kehitaman<small>G005</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G006" name="G006"><span>Daun menjadi keriting<small>G006</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G007" name="G007"><span>Kehilangan daun<small>G007</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G008" name="G008"><span>Penampilan serbuk putih seperti tepung pada batang<small>G008</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G009" name="G009"><span>Bercak-bercak kuning atau hijau gelap<small>G009</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G010" name="G010"><span>Layunya tanaman dimulai pada bagian bawah dan menjalar ke atas<small>G010</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G011" name="G011"><span>Tanaman layu mendadak mati<small>G011</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G012" name="G012"><span>Pangkal batang terdapat bercak memanjang kuning dan coklat tua<small>G012</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G013" name="G013"><span>Jika batang dipotong, berkas pembuluh berlendir<small>G013</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G014" name="G014"><span>Pertumbuhan terhambat<small>G014</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G015" name="G015"><span>Deformitas pada buah<small>G015</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G016" name="G016"><span>Penampilan serbuk putih seperti tepung pada bunga<small>G016</small></span></label>
+      <label class="gejala"><input type="checkbox" id="G017" name="G017"><span>Bercak-bercak kuning atau hijau gelap<small>G017</small></span></label>
+        </div>
+      </section>
+
+      <aside class="panel" id="hasil" role="status" aria-live="polite" aria-label="Hasil diagnosa">
+        <div class="panel-kepala">
+          <h2>Hasil diagnosa</h2>
+          <button class="tombol sekunder kecil-tombol" type="reset">Hapus pilihan</button>
+        </div>
+        <p class="jumlah" aria-hidden="true"></p>
+        <p class="kosong" id="kosong">Centang gejala di samping. Hasil muncul di sini.</p>
+        <article class="kartu belum-terdiagnosis" id="belum">
+          <h3>Penyakit belum dapat didiagnosis</h3>
+          <p class="kecil">Gejala yang dipilih belum memenuhi seluruh syarat satu aturan pun.
+             Tambahkan gejala lain, atau lihat kemungkinan di bawah.</p>
+        </article>
+      <article class="kartu hasil" id="hasil-P001">
+        <h3>Rebah semai <small>P001</small></h3>
+        <p class="kecil">Semua gejala syarat terpenuhi:</p>
+        <ul>
+          <li>Benih tidak tumbuh <small>G001</small></li>
+          <li>Bibit layu dan mati sebelum atau setelah tumbuh <small>G004</small></li>
+          <li>Batang berubah menjadi warna coklat kehitaman <small>G005</small></li>
+        </ul>
+        <a class="tautan" href="daftar-penyakit.html#P001">Lihat detail penyakit</a>
+      </article>
+      <article class="kartu hasil" id="hasil-P002">
+        <h3>Downy Mildew <small>P002</small></h3>
+        <p class="kecil">Semua gejala syarat terpenuhi:</p>
+        <ul>
+          <li>Bercak warna coklat pada daun <small>G002</small></li>
+          <li>Kehilangan daun <small>G007</small></li>
+          <li>Pertumbuhan terhambat <small>G014</small></li>
+          <li>Deformitas pada buah <small>G015</small></li>
+        </ul>
+        <a class="tautan" href="daftar-penyakit.html#P002">Lihat detail penyakit</a>
+      </article>
+      <article class="kartu hasil" id="hasil-P003">
+        <h3>Powdery Mildew <small>P003</small></h3>
+        <p class="kecil">Semua gejala syarat terpenuhi:</p>
+        <ul>
+          <li>Penampilan serbuk putih seperti tepung pada daun <small>G003</small></li>
+          <li>Penampilan serbuk putih seperti tepung pada batang <small>G008</small></li>
+          <li>Penampilan serbuk putih seperti tepung pada bunga <small>G016</small></li>
+        </ul>
+        <a class="tautan" href="daftar-penyakit.html#P003">Lihat detail penyakit</a>
+      </article>
+      <article class="kartu hasil" id="hasil-P004">
+        <h3>Cucumber Mosaic Virus (CMV) <small>P004</small></h3>
+        <p class="kecil">Semua gejala syarat terpenuhi:</p>
+        <ul>
+          <li>Daun menjadi keriting <small>G006</small></li>
+          <li>Bercak-bercak kuning atau hijau gelap <small>G009</small></li>
+          <li>Pertumbuhan terhambat <small>G014</small></li>
+          <li>Deformitas pada buah <small>G015</small></li>
+          <li>Bercak-bercak kuning atau hijau gelap <small>G017</small></li>
+        </ul>
+        <a class="tautan" href="daftar-penyakit.html#P004">Lihat detail penyakit</a>
+      </article>
+      <article class="kartu hasil" id="hasil-P005">
+        <h3>Layu Fusarium <small>P005</small></h3>
+        <p class="kecil">Semua gejala syarat terpenuhi:</p>
+        <ul>
+          <li>Layunya tanaman dimulai pada bagian bawah dan menjalar ke atas <small>G010</small></li>
+          <li>Pangkal batang terdapat bercak memanjang kuning dan coklat tua <small>G012</small></li>
+        </ul>
+        <a class="tautan" href="daftar-penyakit.html#P005">Lihat detail penyakit</a>
+      </article>
+      <article class="kartu hasil" id="hasil-P006">
+        <h3>Layu Bakteri <small>P006</small></h3>
+        <p class="kecil">Semua gejala syarat terpenuhi:</p>
+        <ul>
+          <li>Tanaman layu mendadak mati <small>G011</small></li>
+          <li>Jika batang dipotong, berkas pembuluh berlendir <small>G013</small></li>
+        </ul>
+        <a class="tautan" href="daftar-penyakit.html#P006">Lihat detail penyakit</a>
+      </article>
+      <article class="kartu mirip" id="mirip-P001">
+        <h3>Kemungkinan lain: Rebah semai <small>P001</small></h3>
+        <p class="kecil">Gejala cocok sebagian.</p>
+        <p class="label">Sudah dipilih</p>
+        <ul class="sudah">
+          <li data-g="G001">Benih tidak tumbuh <small>G001</small></li>
+          <li data-g="G004">Bibit layu dan mati sebelum atau setelah tumbuh <small>G004</small></li>
+          <li data-g="G005">Batang berubah menjadi warna coklat kehitaman <small>G005</small></li>
+        </ul>
+        <p class="label">Belum dipilih</p>
+        <ul class="belum">
+          <li data-g="G001">Benih tidak tumbuh <small>G001</small></li>
+          <li data-g="G004">Bibit layu dan mati sebelum atau setelah tumbuh <small>G004</small></li>
+          <li data-g="G005">Batang berubah menjadi warna coklat kehitaman <small>G005</small></li>
+        </ul>
+      </article>
+      <article class="kartu mirip" id="mirip-P002">
+        <h3>Kemungkinan lain: Downy Mildew <small>P002</small></h3>
+        <p class="kecil">Gejala cocok sebagian.</p>
+        <p class="label">Sudah dipilih</p>
+        <ul class="sudah">
+          <li data-g="G002">Bercak warna coklat pada daun <small>G002</small></li>
+          <li data-g="G007">Kehilangan daun <small>G007</small></li>
+          <li data-g="G014">Pertumbuhan terhambat <small>G014</small></li>
+          <li data-g="G015">Deformitas pada buah <small>G015</small></li>
+        </ul>
+        <p class="label">Belum dipilih</p>
+        <ul class="belum">
+          <li data-g="G002">Bercak warna coklat pada daun <small>G002</small></li>
+          <li data-g="G007">Kehilangan daun <small>G007</small></li>
+          <li data-g="G014">Pertumbuhan terhambat <small>G014</small></li>
+          <li data-g="G015">Deformitas pada buah <small>G015</small></li>
+        </ul>
+      </article>
+      <article class="kartu mirip" id="mirip-P003">
+        <h3>Kemungkinan lain: Powdery Mildew <small>P003</small></h3>
+        <p class="kecil">Gejala cocok sebagian.</p>
+        <p class="label">Sudah dipilih</p>
+        <ul class="sudah">
+          <li data-g="G003">Penampilan serbuk putih seperti tepung pada daun <small>G003</small></li>
+          <li data-g="G008">Penampilan serbuk putih seperti tepung pada batang <small>G008</small></li>
+          <li data-g="G016">Penampilan serbuk putih seperti tepung pada bunga <small>G016</small></li>
+        </ul>
+        <p class="label">Belum dipilih</p>
+        <ul class="belum">
+          <li data-g="G003">Penampilan serbuk putih seperti tepung pada daun <small>G003</small></li>
+          <li data-g="G008">Penampilan serbuk putih seperti tepung pada batang <small>G008</small></li>
+          <li data-g="G016">Penampilan serbuk putih seperti tepung pada bunga <small>G016</small></li>
+        </ul>
+      </article>
+      <article class="kartu mirip" id="mirip-P004">
+        <h3>Kemungkinan lain: Cucumber Mosaic Virus (CMV) <small>P004</small></h3>
+        <p class="kecil">Gejala cocok sebagian.</p>
+        <p class="label">Sudah dipilih</p>
+        <ul class="sudah">
+          <li data-g="G006">Daun menjadi keriting <small>G006</small></li>
+          <li data-g="G009">Bercak-bercak kuning atau hijau gelap <small>G009</small></li>
+          <li data-g="G014">Pertumbuhan terhambat <small>G014</small></li>
+          <li data-g="G015">Deformitas pada buah <small>G015</small></li>
+          <li data-g="G017">Bercak-bercak kuning atau hijau gelap <small>G017</small></li>
+        </ul>
+        <p class="label">Belum dipilih</p>
+        <ul class="belum">
+          <li data-g="G006">Daun menjadi keriting <small>G006</small></li>
+          <li data-g="G009">Bercak-bercak kuning atau hijau gelap <small>G009</small></li>
+          <li data-g="G014">Pertumbuhan terhambat <small>G014</small></li>
+          <li data-g="G015">Deformitas pada buah <small>G015</small></li>
+          <li data-g="G017">Bercak-bercak kuning atau hijau gelap <small>G017</small></li>
+        </ul>
+      </article>
+      <article class="kartu mirip" id="mirip-P005">
+        <h3>Kemungkinan lain: Layu Fusarium <small>P005</small></h3>
+        <p class="kecil">Gejala cocok sebagian.</p>
+        <p class="label">Sudah dipilih</p>
+        <ul class="sudah">
+          <li data-g="G010">Layunya tanaman dimulai pada bagian bawah dan menjalar ke atas <small>G010</small></li>
+          <li data-g="G012">Pangkal batang terdapat bercak memanjang kuning dan coklat tua <small>G012</small></li>
+        </ul>
+        <p class="label">Belum dipilih</p>
+        <ul class="belum">
+          <li data-g="G010">Layunya tanaman dimulai pada bagian bawah dan menjalar ke atas <small>G010</small></li>
+          <li data-g="G012">Pangkal batang terdapat bercak memanjang kuning dan coklat tua <small>G012</small></li>
+        </ul>
+      </article>
+      <article class="kartu mirip" id="mirip-P006">
+        <h3>Kemungkinan lain: Layu Bakteri <small>P006</small></h3>
+        <p class="kecil">Gejala cocok sebagian.</p>
+        <p class="label">Sudah dipilih</p>
+        <ul class="sudah">
+          <li data-g="G011">Tanaman layu mendadak mati <small>G011</small></li>
+          <li data-g="G013">Jika batang dipotong, berkas pembuluh berlendir <small>G013</small></li>
+        </ul>
+        <p class="label">Belum dipilih</p>
+        <ul class="belum">
+          <li data-g="G011">Tanaman layu mendadak mati <small>G011</small></li>
+          <li data-g="G013">Jika batang dipotong, berkas pembuluh berlendir <small>G013</small></li>
+        </ul>
+      </article>
+      </aside>
+    </div>
+
+    <div class="bar-bawah">
+      <span class="jumlah" aria-hidden="true"></span>
+      <a class="tombol" href="#hasil">Lihat hasil</a>
+      <button class="tombol sekunder" type="reset">Hapus</button>
+    </div>
+  </form>
+</main>
+<footer class="kaki wadah">
+  Data: Baswardono &amp; Nurfadillah, <cite>Jurnal Algoritma</cite> Vol. 22 No. 1 (2025), Tabel 2, 3, dan 5.
+  Hasil diagnosa hanya alat bantu; untuk kepastian, konsultasikan dengan penyuluh pertanian.
+</footer>
+</body>
+</html>

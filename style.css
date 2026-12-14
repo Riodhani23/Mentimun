@@ -1,0 +1,307 @@
+/* Diagnosa penyakit mentimun - HTML + CSS murni (tanpa JavaScript)
+   Logika forward chaining ada di bagian paling bawah berkas ini. */
+
+:root {
+  --daun: #2f6b3a;
+  --daun-tua: #1f4a28;
+  --pucuk: #e4efd9;
+  --tanah: #5a4632;
+  --kertas: #f7f9f3;
+  --putih: #ffffff;
+  --garis: #cdd8c3;
+  --teks: #1d2a1f;
+  --redam: #4d5d4f;
+  --kuning: #c98a12;
+  --kuning-muda: #fbf1d9;
+  --radius: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--teks);
+  background: var(--kertas);
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0 0 .5rem; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; }
+small { color: #6b7a6d; font-weight: 400; font-size: .8rem; }
+cite { font-style: normal; font-weight: 600; }
+
+.wadah { max-width: 1080px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+a { color: var(--daun-tua); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
+
+/* ---------- Bilah atas ---------- */
+.atas { background: var(--daun-tua); }
+.atas-isi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-top: 12px; padding-bottom: 12px; }
+.merek { color: #fff; font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+.atas nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.atas nav a { color: #cfe2c6; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.atas nav a:hover { color: #fff; }
+.atas nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--kuning); }
+
+main { padding-top: 28px; padding-bottom: 48px; }
+.judul-hal { margin-bottom: 16px; }
+.pengantar { max-width: 62ch; color: var(--redam); margin: 0 0 20px; }
+
+/* ---------- Tombol ---------- */
+.tombol {
+  display: inline-block; border: 1px solid var(--daun); background: var(--daun); color: #fff;
+  padding: 10px 20px; border-radius: var(--radius); font: inherit; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+.tombol:hover { background: var(--daun-tua); border-color: var(--daun-tua); }
+.tombol.sekunder { background: transparent; color: var(--daun-tua); }
+.tombol.sekunder:hover { background: var(--pucuk); }
+.kecil-tombol { padding: 6px 12px; font-size: .9rem; }
+
+/* ---------- Beranda ---------- */
+.hero { background: var(--putih); border: 1px solid var(--garis); border-radius: 12px; padding: 40px 32px; margin-bottom: 24px; }
+.hero h1 { font-size: 2.4rem; max-width: 18ch; }
+.hero p { max-width: 58ch; font-size: 1.1rem; color: var(--redam); }
+.hero .aksi { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 0; }
+.langkah ol { padding-left: 1.2rem; max-width: 62ch; }
+.langkah li { margin-bottom: .5rem; }
+.angka { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.angka div { flex: 1 1 160px; background: var(--putih); border: 1px solid var(--garis); border-radius: var(--radius); padding: 14px 16px; }
+.angka b { display: block; font-family: Georgia, serif; font-size: 2rem; color: var(--daun); }
+
+/* ---------- Kartu umum ---------- */
+.kartu { background: var(--putih); border: 1px solid var(--garis); border-left: 6px solid var(--daun); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
+.kartu h2, .kartu h3 { margin-bottom: .25rem; }
+.kartu ul { margin: .4rem 0 .6rem; padding-left: 1.2rem; }
+.kecil { color: var(--redam); font-size: .9rem; margin: 0 0 .25rem; }
+.label { font-size: .85rem; font-weight: 600; margin: .6rem 0 0; }
+.tautan { font-weight: 600; }
+
+/* ---------- Daftar penyakit ---------- */
+.grid-kartu { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.grid-kartu .kartu { margin: 0; }
+.penyakit h3 { margin-top: .8rem; font-size: .95rem; font-family: "Segoe UI", Arial, sans-serif; color: var(--tanah); }
+.penyakit:target { outline: 3px solid var(--kuning); outline-offset: 3px; background: var(--kuning-muda); }
+
+/* ---------- Halaman diagnosa ---------- */
+.grid-diag { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.daftar-gejala { display: grid; gap: 8px; }
+
+.gejala { display: flex; gap: 12px; align-items: flex-start; background: var(--putih); border: 1px solid var(--garis); border-radius: var(--radius); padding: 10px 14px; cursor: pointer; }
+.gejala:hover { border-color: var(--daun); }
+.gejala:has(input:checked) { background: var(--pucuk); border-color: var(--daun); }
+.gejala:has(input:focus-visible) { outline: 3px solid var(--kuning); outline-offset: 2px; }
+.gejala input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--daun); }
+.gejala small { display: block; }
+
+.panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; background: var(--kertas); }
+.panel-kepala { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+.panel-kepala h2 { margin: 0; }
+
+/* Penghitung gejala dipilih (counter CSS) */
+.diag { counter-reset: dipilih; }
+.diag input[type="checkbox"]:checked { counter-increment: dipilih; }
+.jumlah { margin: 0 0 12px; color: var(--redam); font-size: .9rem; }
+.jumlah::after { content: counter(dipilih) " gejala dipilih"; }
+
+.kosong { color: var(--redam); background: var(--putih); border: 1px dashed var(--garis); border-radius: var(--radius); padding: 14px 16px; }
+
+/* Kartu hasil: tersembunyi sampai logika di bawah menampilkannya */
+.hasil, .mirip, .belum-terdiagnosis { display: none; }
+.belum-terdiagnosis { border-left-color: var(--kuning); }
+.mirip { border-left-color: var(--kuning); background: #fffdf6; }
+.mirip li, .mirip .sudah li { display: none; }
+.mirip .belum li { display: list-item; }
+.hasil h3 { color: var(--daun-tua); }
+
+/* Status umum: kosong / belum terdiagnosis (kartu hasil dikendalikan aturan di bagian bawah) */
+.diag:has(input:checked) #kosong { display: none; }
+.diag:has(input:checked) #belum { display: block; }
+
+/* Bilah bawah khusus layar kecil */
+.bar-bawah { display: none; }
+
+@media (max-width: 820px) {
+  h1 { font-size: 1.6rem; }
+  .hero { padding: 28px 20px; }
+  .hero h1 { font-size: 1.9rem; }
+  .grid-diag { grid-template-columns: 1fr; }
+  .panel { position: static; max-height: none; overflow: visible; }
+  .panel > .jumlah { display: none; }
+  .bar-bawah {
+    display: flex; align-items: center; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    background: var(--daun-tua); color: #fff; padding: 10px 16px;
+  }
+  .bar-bawah .jumlah { flex: 1; margin: 0; color: #e4efd9; }
+  .bar-bawah .tombol { padding: 8px 14px; background: var(--kuning); border-color: var(--kuning); color: #1d1500; }
+  .bar-bawah .tombol.sekunder { background: transparent; color: #fff; border-color: #cfe2c6; }
+  body { padding-bottom: 64px; }
+}
+
+.kaki { color: #5c6b5e; font-size: .85rem; padding-bottom: 32px; border-top: 1px solid var(--garis); padding-top: 16px; }
+
+@media print { .atas, .bar-bawah, .tombol { display: none; } }
+
+
+/* ===== LOGIKA FORWARD CHAINING (dibuat otomatis dari Tabel 5 jurnal) =====
+   Tiap aturan = satu kombinasi :has(#Gxxx:checked). Rule terpenuhi bila SEMUA ada. */
+/* Rule P001: IF G001 AND G004 AND G005 THEN P001 */
+.diag:has(#G001:checked):has(#G004:checked):has(#G005:checked) #hasil-P001 { display: block; }
+.diag:has(#G001:checked):has(#G004:checked):has(#G005:checked) #belum { display: none; }
+.diag:has(#G001:checked) #mirip-P001,
+.diag:has(#G004:checked) #mirip-P001,
+.diag:has(#G005:checked) #mirip-P001 { display: block; }
+.diag:has(#G001:checked):has(#G004:checked):has(#G005:checked) #mirip-P001 { display: none; }
+.diag:has(#G001:checked) #mirip-P001 .sudah li[data-g="G001"] { display: list-item; }
+.diag:has(#G001:checked) #mirip-P001 .belum li[data-g="G001"] { display: none; }
+.diag:has(#G004:checked) #mirip-P001 .sudah li[data-g="G004"] { display: list-item; }
+.diag:has(#G004:checked) #mirip-P001 .belum li[data-g="G004"] { display: none; }
+.diag:has(#G005:checked) #mirip-P001 .sudah li[data-g="G005"] { display: list-item; }
+.diag:has(#G005:checked) #mirip-P001 .belum li[data-g="G005"] { display: none; }
+/* Rule P002: IF G002 AND G007 AND G014 AND G015 THEN P002 */
+.diag:has(#G002:checked):has(#G007:checked):has(#G014:checked):has(#G015:checked) #hasil-P002 { display: block; }
+.diag:has(#G002:checked):has(#G007:checked):has(#G014:checked):has(#G015:checked) #belum { display: none; }
+.diag:has(#G002:checked) #mirip-P002,
+.diag:has(#G007:checked) #mirip-P002,
+.diag:has(#G014:checked) #mirip-P002,
+.diag:has(#G015:checked) #mirip-P002 { display: block; }
+.diag:has(#G002:checked):has(#G007:checked):has(#G014:checked):has(#G015:checked) #mirip-P002 { display: none; }
+.diag:has(#G002:checked) #mirip-P002 .sudah li[data-g="G002"] { display: list-item; }
+.diag:has(#G002:checked) #mirip-P002 .belum li[data-g="G002"] { display: none; }
+.diag:has(#G007:checked) #mirip-P002 .sudah li[data-g="G007"] { display: list-item; }
+.diag:has(#G007:checked) #mirip-P002 .belum li[data-g="G007"] { display: none; }
+.diag:has(#G014:checked) #mirip-P002 .sudah li[data-g="G014"] { display: list-item; }
+.diag:has(#G014:checked) #mirip-P002 .belum li[data-g="G014"] { display: none; }
+.diag:has(#G015:checked) #mirip-P002 .sudah li[data-g="G015"] { display: list-item; }
+.diag:has(#G015:checked) #mirip-P002 .belum li[data-g="G015"] { display: none; }
+/* Rule P003: IF G003 AND G008 AND G016 THEN P003 */
+.diag:has(#G003:checked):has(#G008:checked):has(#G016:checked) #hasil-P003 { display: block; }
+.diag:has(#G003:checked):has(#G008:checked):has(#G016:checked) #belum { display: none; }
+.diag:has(#G003:checked) #mirip-P003,
+.diag:has(#G008:checked) #mirip-P003,
+.diag:has(#G016:checked) #mirip-P003 { display: block; }
+.diag:has(#G003:checked):has(#G008:checked):has(#G016:checked) #mirip-P003 { display: none; }
+.diag:has(#G003:checked) #mirip-P003 .sudah li[data-g="G003"] { display: list-item; }
+.diag:has(#G003:checked) #mirip-P003 .belum li[data-g="G003"] { display: none; }
+.diag:has(#G008:checked) #mirip-P003 .sudah li[data-g="G008"] { display: list-item; }
+.diag:has(#G008:checked) #mirip-P003 .belum li[data-g="G008"] { display: none; }
+.diag:has(#G016:checked) #mirip-P003 .sudah li[data-g="G016"] { display: list-item; }
+.diag:has(#G016:checked) #mirip-P003 .belum li[data-g="G016"] { display: none; }
+/* Rule P004: IF G006 AND G009 AND G014 AND G015 AND G017 THEN P004 */
+.diag:has(#G006:checked):has(#G009:checked):has(#G014:checked):has(#G015:checked):has(#G017:checked) #hasil-P004 { display: block; }
+.diag:has(#G006:checked):has(#G009:checked):has(#G014:checked):has(#G015:checked):has(#G017:checked) #belum { display: none; }
+.diag:has(#G006:checked) #mirip-P004,
+.diag:has(#G009:checked) #mirip-P004,
+.diag:has(#G014:checked) #mirip-P004,
+.diag:has(#G015:checked) #mirip-P004,
+.diag:has(#G017:checked) #mirip-P004 { display: block; }
+.diag:has(#G006:checked):has(#G009:checked):has(#G014:checked):has(#G015:checked):has(#G017:checked) #mirip-P004 { display: none; }
+.diag:has(#G006:checked) #mirip-P004 .sudah li[data-g="G006"] { display: list-item; }
+.diag:has(#G006:checked) #mirip-P004 .belum li[data-g="G006"] { display: none; }
+.diag:has(#G009:checked) #mirip-P004 .sudah li[data-g="G009"] { display: list-item; }
+.diag:has(#G009:checked) #mirip-P004 .belum li[data-g="G009"] { display: none; }
+.diag:has(#G014:checked) #mirip-P004 .sudah li[data-g="G014"] { display: list-item; }
+.diag:has(#G014:checked) #mirip-P004 .belum li[data-g="G014"] { display: none; }
+.diag:has(#G015:checked) #mirip-P004 .sudah li[data-g="G015"] { display: list-item; }
+.diag:has(#G015:checked) #mirip-P004 .belum li[data-g="G015"] { display: none; }
+.diag:has(#G017:checked) #mirip-P004 .sudah li[data-g="G017"] { display: list-item; }
+.diag:has(#G017:checked) #mirip-P004 .belum li[data-g="G017"] { display: none; }
+/* Rule P005: IF G010 AND G012 THEN P005 */
+.diag:has(#G010:checked):has(#G012:checked) #hasil-P005 { display: block; }
+.diag:has(#G010:checked):has(#G012:checked) #belum { display: none; }
+.diag:has(#G010:checked) #mirip-P005,
+.diag:has(#G012:checked) #mirip-P005 { display: block; }
+.diag:has(#G010:checked):has(#G012:checked) #mirip-P005 { display: none; }
+.diag:has(#G010:checked) #mirip-P005 .sudah li[data-g="G010"] { display: list-item; }
+.diag:has(#G010:checked) #mirip-P005 .belum li[data-g="G010"] { display: none; }
+.diag:has(#G012:checked) #mirip-P005 .sudah li[data-g="G012"] { display: list-item; }
+.diag:has(#G012:checked) #mirip-P005 .belum li[data-g="G012"] { display: none; }
+/* Rule P006: IF G011 AND G013 THEN P006 */
+.diag:has(#G011:checked):has(#G013:checked) #hasil-P006 { display: block; }
+.diag:has(#G011:checked):has(#G013:checked) #belum { display: none; }
+.diag:has(#G011:checked) #mirip-P006,
+.diag:has(#G013:checked) #mirip-P006 { display: block; }
+.diag:has(#G011:checked):has(#G013:checked) #mirip-P006 { display: none; }
+.diag:has(#G011:checked) #mirip-P006 .sudah li[data-g="G011"] { display: list-item; }
+.diag:has(#G011:checked) #mirip-P006 .belum li[data-g="G011"] { display: none; }
+.diag:has(#G013:checked) #mirip-P006 .sudah li[data-g="G013"] { display: list-item; }
+.diag:has(#G013:checked) #mirip-P006 .belum li[data-g="G013"] { display: none; }
+
+.footer {
+  background-color: #164e35;
+  color: #ffffff;
+  margin-top: 60px;
+  padding-top: 40px;
+}
+
+.footer-isi {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 40px;
+  padding-bottom: 35px;
+}
+
+.footer-kolom h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+.footer-kolom h3 {
+  font-size: 17px;
+  margin-bottom: 15px;
+  color: #a7f3d0;
+}
+
+.footer-kolom p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #d1e7dc;
+  margin-top: 0;
+}
+
+.footer-kolom a {
+  display: block;
+  color: #d1e7dc;
+  text-decoration: none;
+  margin-bottom: 10px;
+  font-size: 14px;
+  transition: color 0.3s, padding-left 0.3s;
+}
+
+.footer-kolom a:hover {
+  color: #86efac;
+  padding-left: 5px;
+}
+
+.footer-bawah {
+  border-top: 1px solid #347354;
+  text-align: center;
+  padding: 18px 10px;
+  background-color: #103d29;
+}
+
+.footer-bawah p {
+  font-size: 13px;
+  color: #c5d9cd;
+  margin: 5px 0;
+}
+
+/* Footer pada layar HP/tablet */
+@media (max-width: 768px) {
+  .footer {
+    margin-top: 40px;
+  }
+
+  .footer-isi {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
